@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "penguincabinet-slide-design": {
+      "commit": "557e9e5578806ede1a7eec4ebc6ae3b90be36b52",
+      "computedHash": "49421f116bf6ce1095d217218aed47d2c13ea94fda42ac72437376b9d3300dbb",
+      "skillPath": "SKILL.md",
+      "source": "PenguinCabinet/slide-design-skill",
+      "sourceType": "github"
+    },
+    "yomiyasu": {
+      "commit": "f0b626fd7f7a4d466e0f6c6abb31dcd282c1164b",
+      "computedHash": "6f545c1c221977e15f6286cb2c229aa80179bdf09b075255af9385960e93cb3a",
+      "skillPath": "skills/yomiyasu/SKILL.md",
+      "source": "nanaism/yomiyasu",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
