@@ -161,3 +161,7 @@ AGENT.md
 .agents
 
 /資料/成果物/紹介動画.mp4
+
+# Temporary Google Cloud deployment staging
+/kikigaki-*/
+app.zip

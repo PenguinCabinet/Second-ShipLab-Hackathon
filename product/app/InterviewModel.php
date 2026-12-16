@@ -22,13 +22,27 @@ final class InterviewModel
         if (! config('adaption.token') || ! config('adaption.model') || ! str_starts_with((string) config('adaption.url'), 'https://')) {
             throw new RuntimeException('Incomplete configuration');
         }
-        $response = Http::withToken(config('adaption.token'))->acceptJson()->timeout(30)->connectTimeout(6)
+        $request = Http::withToken(config('adaption.token'))->acceptJson()->timeout(45)->connectTimeout(6);
+        if (PHP_OS_FAMILY === 'Windows' && defined('CURLSSLOPT_NATIVE_CA')) {
+            $request->withOptions(['curl' => [CURLOPT_SSL_OPTIONS => CURLSSLOPT_NATIVE_CA]]);
+        }
+        $response = $request
             ->post(config('adaption.url'), [
                 'model' => config('adaption.model'),
+                'instructions' => '板金工場の聞き取りを支援します。指定のキーに日本語文字列を入れたJSONオブジェクトのみを返してください。'
+                    .match ($input['task']) {
+                        'interview' => 'fieldとquestion。回答が1件なら理由、2件なら例外を具体的に一問だけ尋ねます。',
+                        'card' => 'situation（状況）、evidence（見た情報）、risk（懸念）、decision（判断と単位付き工数）、reason（理由と例外）。事実を補わず不足は未確認と記載します。',
+                        'estimate' => 'basisとcheck。statusがmatchならカードの理由を引用し、それ以外はbasisを空にしてcheckに確認事項を書きます。工数を新たに推測しません。',
+                    },
                 'input' => json_encode($input, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
             ])->throw()->json();
         $output = $response['output_text'] ?? collect($response['output'] ?? [])->pluck('content')->flatten(1)->firstWhere('type', 'output_text')['text'] ?? '';
-        $data = json_decode(trim($output), true, 16, JSON_THROW_ON_ERROR);
+        $output = trim($output);
+        if (preg_match('/\A```(?:json)?\s*(\{.*\})\s*```\z/isu', $output, $match)) {
+            $output = $match[1];
+        }
+        $data = json_decode($output, true, 16, JSON_THROW_ON_ERROR);
         $keys = match ($input['task']) {
             'interview' => ['field', 'question'], 'estimate' => ['basis', 'check'], 'card' => array_keys(self::FIELDS),
         };

@@ -50,6 +50,17 @@ class NotebookTest extends TestCase
         $this->postJson('/estimate', ['variant' => 'same', 'exception' => 'match'])->assertJsonPath('minutes', null);
     }
 
+    public function test_fenced_json_is_accepted_but_unstructured_text_is_rejected(): void
+    {
+        config(['adaption' => ['url' => 'https://example.test/v1/responses', 'token' => 'test', 'model' => 'test']]);
+        Http::fakeSequence()
+            ->push(['output_text' => '形式が不明です'])
+            ->push(['output_text' => "```json\n".'{"field":"理由","question":"何を見ましたか？"}'."\n```"]);
+        $payload = ['step' => 0, 'answer' => '2時間'];
+        $this->postJson('/answer', $payload)->assertUnprocessable();
+        $this->postJson('/answer', $payload)->assertOk()->assertJsonPath('prompt.question', '何を見ましたか？');
+    }
+
     public function test_failed_inference_can_be_retried_without_creating_a_card(): void
     {
         config(['adaption' => ['url' => 'https://example.test/v1/responses', 'token' => 'test', 'model' => 'test']]);

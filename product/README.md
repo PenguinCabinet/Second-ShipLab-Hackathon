@@ -32,6 +32,8 @@ php artisan serve --host=127.0.0.1 --port=8391
 - `ADAPTION_API_KEY` にAPIキーを設定します。
 - `ADAPTION_MODEL_ID` に学習済みモデルのIDを設定します。
 
+`php artisan adaption:check` は架空の見積を1件送り、質問が返るか実際に検証します。推論にはクレジットを消費する場合があります。接続テストには提供モデル `gemma-4-26b-a4b-it` を使用しました。専用モデルに切り替える際は、AutoScientistのジョブIDとResponses APIの推論用IDを区別してください。
+
 サーバーは[Responses API](https://docs.adaptionlabs.ai/api/resources/responses/methods/create)に質問、カード、見積の各タスクを送ります。学習用の事例は[AdaptionのInvent a Dataset](https://adaptionlabs.ai/app/dataset/6b01dc19-b24a-4a8b-9fca-318f32885ef4)で生成します。[Pythonで作成する事例](../資料/Adaption/generate.py)は評価専用です。詳しくは[生成方針](../資料/ADR/001-adaption-invent.md)を参照してください。通信や応答の解析に失敗した場合は入力を画面に残し、再試行を促します。
 
 モデルが返す確認事項と、承認済みの工数・原文は分けて扱います。工数の転記はサーバーが案件条件と例外を照合して決めます。承認してもモデルの再学習は行いません。

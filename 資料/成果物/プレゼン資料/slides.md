@@ -118,17 +118,17 @@ transition: none
 
 <section class="folio">
   <div class="index">07</div>
-  <h2>工数は本人が承認した記録から引く</h2>
-  <div class="intro">Laravelが材質、板厚、設備、曲げ回数、数量を照合します。</div>
-  <div class="pair rules">
-    <div><span>条件が一致し、例外に当たらない</span><div>参考値は2時間</div><p>根拠を開くと、鈴木さんの<br>回答を原文で読めます。</p></div>
-    <div><span>条件が違うか、例外が未確認</span><div>工数は空欄</div><p>次に確かめる条件を示し、<br>過去の工数は転記しません。</p></div>
-  </div>
+  <h2>Google Cloudへのデプロイを検証</h2>
+  <dl class="model">
+    <dt>Cloud Run</dt><dd>東京リージョンでコンテナを起動し、<br>認証付きのリクエストで画面表示を確認。</dd>
+    <dt>Cloud SQL</dt><dd>MySQLに接続し、判断記録のテーブルを作成。<br>アプリを更新しても記録は残る。</dd>
+    <dt>Adaption API</dt><dd>Cloud Runから質問の生成を依頼する。<br>承認済みの工数はデータベースから引く。</dd>
+  </dl>
 </section>
 
 <!--
 **発表メモ**
-- AIが文章を作っても、参考値と参照先はアプリが決めます。新しい記録はデータベースに保存するので、再学習を待たずに参照できます。
+- Cloud Runから専用サービスアカウントでCloud SQLに接続し、マイグレーションの完了とHTTP 200を確認しました。クラウド検証は模擬応答で行い、検証直後に一時環境を削除しました。Adaptionへの接続はローカルで確認しました。
 
 
 **出典**
@@ -139,17 +139,17 @@ transition: none
 
 <section class="folio">
   <div class="index">08</div>
-  <h2>Adaptionで職人への聞き取りを学ぶ</h2>
+  <h2>Adaptionで聞き取り用のモデルを育てる</h2>
   <dl class="model">
-    <dt>Adaptive Data</dt><dd>Invent a Datasetで架空の事例を生成し、<br>職人の回答と次の質問を組にする。</dd>
-    <dt>AutoScientist</dt><dd>理由や例外を一問ずつ聞くモデルを<br>学習し、別の案件で評価する。</dd>
-    <dt>Responses API</dt><dd>聞き取り中は次の質問を返し、<br>回答がそろったら5項目に整理する。</dd>
+    <dt>Adaptive Data</dt><dd>Invent a Datasetで聞き取りや見積の<br>架空の事例を300件生成した。</dd>
+    <dt>AutoScientist</dt><dd>同分野のデータを700件加え、<br>計1,000件でQwen3 4Bの学習を完了。</dd>
+    <dt>Responses API</dt><dd>提供モデルのGemmaで質問の生成、<br>判断の整理、見積根拠の提示を確認した。</dd>
   </dl>
 </section>
 
 <!--
 **発表メモ**
-- これはモデルの設計です。回答にない理由を補わず、職人に聞き返せるかを評価します。本人がいるうちに、その人しか知らない理由を残すためです。
+- AutoScientistの評価ではベースモデルとの比較勝率が75%でした。LaravelからはAdaptionの提供モデルに接続し、3種類の応答を確認しました。
 
 
 **出典**
