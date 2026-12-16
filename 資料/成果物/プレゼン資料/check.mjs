@@ -8,7 +8,7 @@ try {
   const p = await browser.newPage({viewport: {width: 1280, height: 720}})
   p.on('pageerror', error => console.error(error.message))
   mkdirSync('.slidev', { recursive: true })
-  for(let i=1; i<=8; i++) {
+  for(let i=1; i<=9; i++) {
     await p.goto('http://127.0.0.1:4197/'+i)
     await p.waitForSelector('.folio:visible')
     await p.waitForTimeout(450)

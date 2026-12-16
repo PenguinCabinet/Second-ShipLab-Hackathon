@@ -156,3 +156,20 @@ transition: none
 - 資料/解決策の要件定義/要件定義.md Adaptionと記録の扱い
 - [Adaption 使い方ガイド](https://docs.google.com/document/d/12wifIwzcq80jeLvEv8G2WRoobZPi9uCXw90upA7qHH4/edit?tab=t.0)
 -->
+
+---
+
+<section class="folio">
+  <div class="index">09</div>
+  <h2>2026年、鈴木さんに聞けるうちに</h2>
+  <div class="intro">AIが日報を要約できても、「2時間」と決めた理由は日報にない。</div>
+  <div class="pair">
+    <div><span>2026年　引退前</span><div>AIが鈴木さんに聞く</div><p>「なぜ2時間ですか？」<br>「板が跳ねるから1枚ずつ支える」</p></div>
+    <div><span>2027年　引退後</span><div>美咲さんが見積もる</div><p>「今回も板を支える？」<br>図面で板の張り出しを確かめる。</p></div>
+  </div>
+</section>
+
+<!--
+**発表メモ**
+- 生成AIが進歩しても、日報にない理由を後から本人に確かめる機会は、引退とともに失われます。だから、鈴木さんがいる2026年にAIを聞き手にします。来年、美咲さんが違う図面を前にしたときも、どこを見て工数を決めればいいか分かるようにするためです。
+-->
