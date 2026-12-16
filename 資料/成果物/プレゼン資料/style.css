@@ -1,0 +1,40 @@
+.slidev-layout .folio, .folio {
+  box-sizing: border-box;
+  width: 1280px;
+  height: 720px;
+  background: white;
+  color: black;
+  padding: 90px 84px 68px;
+  position: absolute;
+  inset: 0;
+  font: 400 40px/1.55 "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", serif;
+  font-feature-settings: "palt";
+  letter-spacing: .015em;
+}
+.folio .index { position: absolute; right: 64px; top: 48px; font-size: 28px; font-variant-numeric: tabular-nums; }
+.folio h1, .folio h2 { padding: 0; margin: 0; font: inherit; line-height: 1.3; font-weight: 700; }
+.folio h2 { font-size: 55px; }
+.folio.front { padding: 84px 105px; display: flex; flex-direction: column; justify-content: space-between; }
+.folio.front h1 { font-size: 158px; letter-spacing: .14em; text-align: center; text-indent: .14em; }
+.folio .edition, .folio .binding { font-size: 30px; letter-spacing: .055em; }
+.folio .edition { border-bottom: 3px double; padding-bottom: 16px; }
+.folio .binding { border-top: 3px double; padding-top: 16px; display: flex; justify-content: space-between; }
+.folio.pitch { display: flex; align-items: center; font-size: 59px; line-height: 1.78; }
+.folio.pitch strong { font-size: 85px; font-weight: 700; }
+.folio .intro, .folio .ending { font-size: 35px; margin-top: 34px; }
+.folio .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 72px; }
+.folio .pair > div { border-top: 2px solid black; padding-top: 22px; }
+.folio .pair span { font-size: 30px; display: block; }
+.folio .pair div div { font-size: 55px; margin: 16px 0; }
+.folio .pair p { font: inherit; font-size: 33px; margin: 0; line-height: 1.58; opacity: 1; }
+.folio .times div div { font-size: 90px; margin: 2px 0; }
+.folio .ending { margin-top: 56px; }
+.folio dl { display: grid; grid-template-columns: 310px 1fr; margin: 76px 0 0; font-size: 38px; }
+.folio dt, .folio dd { margin: 0; border-top: 1px solid black; padding: 25px 0; line-height: 1.45; font-weight: 400; }
+.folio .model { font-size: 35px; margin-top: 56px; grid-template-columns: 340px 1fr; }
+.folio .model dt, .folio .model dd { padding: 17px 0; }
+.folio .model dt { font-size: 38px; }
+.folio.film { padding: 0; }
+.film video { width: 100%; height: 100%; object-fit: contain; }
+.film .no-film { height: 100%; display: grid; align-content: center; text-align: center; gap: 44px; }
+
