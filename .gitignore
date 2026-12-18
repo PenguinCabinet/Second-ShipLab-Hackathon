@@ -165,3 +165,6 @@ AGENT.md
 # Temporary Google Cloud deployment staging
 /kikigaki-*/
 app.zip
+
+# Python bytecode
+__pycache__/
