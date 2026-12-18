@@ -27,6 +27,10 @@ php artisan serve --host=127.0.0.1 --port=8391
 
 ## Adaptionで学習した専用モデルをローカルで使う
 
+AdaptionのInvent a Datasetで、板金案件の条件、架空の職人の回答、次の質問、判断カード、見積根拠を含む300行を生成しました。同分野の700行を追加し、計1,000行で `Qwen/Qwen3-4B-Base` をAutoScientistでLoRA追加学習しました。AutoScientistでのベースモデルとの比較勝率は75%です。
+
+Laravelは専用モデルに、理由や例外を聞く追加質問と、判断カードの下書きの生成を依頼します。職人が原文と照合して修正・承認した後、Laravelが次の案件との条件を照合します。参考工数、判断理由、回答原文は承認済みの記録から表示します。見積の確認事項もLaravelが条件に応じて表示します。
+
 既存の `storage/app/private/adaption/` にある `base.gguf`、`adapter.gguf`、`adapter/chat_template.jinja` を使います。ベースはQwen3 4B Baseで、LoRAはAutoScientistの学習ジョブから取得した重みです。保存済みの3ファイルが揃っていれば再取得・再変換は不要です。このフォルダはGitとコンテナに含めません。
 
 `product` ディレクトリから、`llama-server` が利用できる端末で次を実行します。
@@ -57,7 +61,7 @@ Qwen3 4B Baseの学習は完了し、[AutoScientistのAPI](https://docs.adaption
 
 [AutoScientistの学習結果画面](https://adaptionlabs.ai/app/dataset/2a67baa5-66b0-49e3-8062-dd841da1e983#autoscientist)で学習成功と `Training model name` の `adaption_qwen3_4b_base_kikigaki_sheet_metal_qa_d7109d89` を確認しました。この名前でもResponses APIは `404 Model not found` を返します。画面の `Weights export` は重みのエクスポートで、`API` タブはデータセットの取得コードを表示します。
 
-サーバーは[Responses API](https://docs.adaptionlabs.ai/api/resources/responses/methods/create)に質問、カード、見積の各タスクを送ります。学習用の事例は[AdaptionのInvent a Dataset](https://adaptionlabs.ai/app/dataset/6b01dc19-b24a-4a8b-9fca-318f32885ef4)で生成します。[Pythonで作成する事例](../資料/Adaption/generate.py)は評価専用です。詳しくは[生成方針](../資料/ADR/001-adaption-invent.md)を参照してください。通信や応答の解析に失敗した場合は入力を画面に残し、再試行を促します。
+サーバーは[Responses API](https://docs.adaptionlabs.ai/api/resources/responses/methods/create)には質問とカードの生成を依頼します。学習用の事例は[AdaptionのInvent a Dataset](https://adaptionlabs.ai/app/dataset/6b01dc19-b24a-4a8b-9fca-318f32885ef4)で生成します。[Pythonで作成する事例](../資料/Adaption/generate.py)は評価専用です。詳しくは[生成方針](../資料/ADR/001-adaption-invent.md)を参照してください。通信や応答の解析に失敗した場合は入力を画面に残し、再試行を促します。
 
 モデルが返す確認事項と、承認済みの工数・原文は分けて扱います。工数の転記はサーバーが案件条件と例外を照合して決めます。承認してもモデルの再学習は行いません。
 

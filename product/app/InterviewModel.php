@@ -28,26 +28,18 @@ final class InterviewModel
             $request->withOptions(['curl' => [CURLOPT_SSL_OPTIONS => CURLSSLOPT_NATIVE_CA]]);
         }
         $keys = match ($input['task']) {
-            'interview' => ['field', 'question'], 'estimate' => ['basis', 'check'], 'card' => array_keys(self::FIELDS),
+            'interview' => ['field', 'question'], 'card' => array_keys(self::FIELDS),
         };
         $instructions = '板金工場の聞き取りを支援します。指定のキーに日本語文字列を入れたJSONオブジェクトのみを返してください。'
             .match ($input['task']) {
                 'interview' => '回答を繰り返さず、理由や例外を尋ねる日本語の疑問文を一問だけ作り、questionに入れてください。',
                 'card' => 'situation（状況）、evidence（見た情報）、risk（懸念）、decision（判断と単位付き工数）、reason（理由と例外）。事実を補わず不足は未確認と記載します。',
-                'estimate' => 'basisとcheck。statusがmatchならカードの理由を引用し、それ以外はbasisを空にしてcheckに確認事項を書きます。工数を新たに推測しません。',
             };
         $prompt = json_encode($input, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
         if ($local) {
             $properties = array_fill_keys($keys, ['type' => 'string', 'minLength' => 1]);
             if ($input['task'] === 'interview') {
                 $properties['field']['enum'] = [count($input['answers']) === 1 ? '理由' : '例外'];
-            }
-            if ($input['task'] === 'estimate') {
-                if (($input['status'] ?? '') === 'match') {
-                    unset($properties['check']['minLength']);
-                } else {
-                    $properties['basis'] = ['enum' => ['']];
-                }
             }
             $response = $request->post('http://127.0.0.1:8395/v1/chat/completions', [
                 'model' => $local,
@@ -93,9 +85,6 @@ final class InterviewModel
             return count($a) === 1
                 ? ['field' => '理由', 'question' => '54分では足りないと判断したのはなぜですか？']
                 : ['field' => '例外', 'question' => 'どんな条件なら手で支えずに済みますか？'];
-        }
-        if ($input['task'] === 'estimate') {
-            return ['basis' => $input['card']['reason'] ?? '', 'check' => '張り出しの長さと支え方を担当者に確認してください。'];
         }
         $reason = $a[1];
 

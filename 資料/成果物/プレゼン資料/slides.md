@@ -122,7 +122,7 @@ transition: none
   <dl class="model">
     <dt>Cloud Run</dt><dd>東京リージョンでコンテナを起動し、<br>認証付きのリクエストで画面表示を確認。</dd>
     <dt>Cloud SQL</dt><dd>MySQLに接続し、判断記録のテーブルを作成。<br>アプリを更新しても記録は残る。</dd>
-    <dt>Adaption API</dt><dd>Cloud Runから質問の生成を依頼する。<br>承認済みの工数はデータベースから引く。</dd>
+    <dt>推論サーバー</dt><dd>専用モデルが追加質問と下書きを作る。<br>承認済みの工数はデータベースから引く。</dd>
   </dl>
 </section>
 
@@ -141,15 +141,15 @@ transition: none
   <div class="index">08</div>
   <h2>Adaptionで聞き取り用のモデルを育てる</h2>
   <dl class="model">
-    <dt>Adaptive Data</dt><dd>Invent a Datasetで聞き取りや見積の<br>架空の事例を300件生成した。</dd>
-    <dt>AutoScientist</dt><dd>同分野のデータを700件加え、<br>計1,000件でQwen3 4Bの学習を完了。</dd>
-    <dt>Responses API</dt><dd>提供モデルのGemmaで質問の生成、<br>判断の整理、見積根拠の提示を確認した。</dd>
+    <dt>学習データ</dt><dd>架空の板金案件300件をAdaptionで生成し、<br>同分野の例700件を加えた。</dd>
+    <dt>ベースモデル</dt><dd>Qwen3 4B BaseをAutoScientistで<br>追加学習した。</dd>
+    <dt>アプリでの利用</dt><dd>専用モデルが理由や例外を聞き、<br>回答を判断カードの下書きにまとめる。</dd>
   </dl>
 </section>
 
 <!--
 **発表メモ**
-- AutoScientistの評価ではベースモデルとの比較勝率が75%でした。LaravelからはAdaptionの提供モデルに接続し、3種類の応答を確認しました。
+- 学習例には板金案件の条件、職人の回答、次の質問、判断カード、見積根拠を含めました。AutoScientistの評価ではベースモデルとの比較勝率が75%でした。学習済みの重みをローカルで動かし、承認や見積での条件照合はLaravelが担当します。
 
 
 **出典**

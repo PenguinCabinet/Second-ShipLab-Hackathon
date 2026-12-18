@@ -135,12 +135,18 @@ final class NotebookController extends Controller
             (bool) preg_match('/未確認|不明|分からない/u', $card->fields['reason'].' '.$card->answers[2]) => 'unknown',
             default => $data['exception'],
         };
-        $prediction = $this->predict(['task' => 'estimate', 'job' => $job, 'card' => $card?->fields, 'status' => $status]);
+        $check = match ($status) {
+            'match' => '前回の判断理由と回答原文を確認してください。',
+            'none' => '材質・板厚・設備が一致する承認済みの記録がありません。',
+            'mismatch' => '数量と曲げ回数を確認し、今回の工数を見積もってください。',
+            'exception' => '前回の判断が当てはまらないため、今回の工数を見積もってください。',
+            'unknown' => '板の張り出しと支え方を確認してください。',
+        };
 
         return response()->json([
             'status' => $status, 'job' => $job, 'minutes' => $status === 'match' ? $card->minutes : null,
             'basis' => $status === 'match' ? $card->fields['reason'] : null,
-            'check' => $prediction['check'], 'source' => $status === 'match' ? $card : null,
+            'check' => $check, 'source' => $status === 'match' ? $card : null,
         ]);
     }
 }
