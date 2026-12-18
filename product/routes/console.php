@@ -10,7 +10,7 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 Artisan::command('adaption:check', function (InterviewModel $model) {
-    if (!config('adaption.token') || !config('adaption.model')) {
+    if (!config('adaption.local_model') && (!config('adaption.token') || !config('adaption.model'))) {
         $this->error('ADAPTION_API_KEY と ADAPTION_MODEL_ID の両方が必要です。');
         return 1;
     }
@@ -25,7 +25,7 @@ Artisan::command('adaption:check', function (InterviewModel $model) {
             $this->error('質問が空です。');
             return 1;
         }
-        $this->info('Responses APIから質問を取得しました。');
+        $this->info('設定された推論サーバーから質問を取得しました。');
         return 0;
     } catch (RequestException $e) {
         $this->error('Responses API HTTP '.$e->response->status());

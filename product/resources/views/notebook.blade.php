@@ -10,7 +10,7 @@
 <body>
 <header><div class="wrap bar">
 <div class="brand"><svg width="35" height="35" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 7h13l4 3 4-3h11v25H25l-4 3-4-3H4zM21 10v25M9 14h7m-7 6h7m-7 6h7m10-12h6m-6 6h6"/></svg>聞き書き帖</div>
-<span class="mode">{{ $demo?'デモモード ・ 模擬応答':'Adaption 接続モード' }}</span>
+<span class="mode">{{ $demo ? 'デモモード ・ 模擬応答' : (config('adaption.local_model') ? 'Adaption 専用モデル・ローカル推論' : 'Adaption 接続モード') }}</span>
 <div class="user"><i>高</i>高橋 美咲</div>
 </div></header>
 <main class="wrap">

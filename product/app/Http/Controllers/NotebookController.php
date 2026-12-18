@@ -58,7 +58,7 @@ final class NotebookController extends Controller
         $input = ['job' => self::JOB, 'answers' => $answers];
         if (count($answers) < 3) {
             $prompt = $this->predict(['task' => 'interview'] + $input);
-            if (blank($prompt['question'])) {
+            if (blank($prompt['question']) || in_array(trim($prompt['question']), array_map('trim', $answers), true)) {
                 $prompt = count($answers) === 1 ? ['field' => '理由', 'question' => 'その工数にした理由を教えてください。'] : ['field' => '例外', 'question' => 'この判断が当てはまらないのはどんな場合ですか？'];
             }
             session(compact('answers', 'prompt'));
