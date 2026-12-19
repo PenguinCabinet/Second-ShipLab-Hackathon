@@ -1,6 +1,6 @@
 ---
 theme: default
-title: 聞き書き帖
+title: 見積のわけ
 layout: none
 defaults:
   layout: none
@@ -16,7 +16,7 @@ transition: none
 
 <section class="folio front">
   <div class="edition">第2回 ShipLab Hackathon</div>
-  <h1>聞き書き帖</h1>
+  <h1>見積のわけ</h1>
   <div class="binding"><span>板金工場の見積記録</span><span>2026年</span></div>
 </section>
 
@@ -34,13 +34,13 @@ transition: none
 
 <!--
 **発表メモ**
-- 聞き書き帖は、職人に何を聞けばよいかをAIが一問ずつ提案するWebサービスです。まずは、曲げ加工の見積をご覧ください。
+- 見積のわけは、職人に何を聞けばよいかをAIが一問ずつ提案するWebサービスです。まずは、曲げ加工の見積をご覧ください。
 -->
 
 ---
 
 <section class="folio film">
-  <SlidevVideo :autoplay="true" autoreset="slide" muted playsinline controls aria-label="聞き書き帖の操作例">
+  <SlidevVideo :autoplay="true" autoreset="slide" muted playsinline controls aria-label="見積のわけの操作例">
     <source :src="'/demo.mp4'" type="video/mp4" />
   </SlidevVideo>
 </section>

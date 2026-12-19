@@ -1,4 +1,4 @@
-// ローカルのデモモード専用。実際の操作を時刻付きで収録し、字幕を焼き込む。
+// ローカルの専用モデル用。実際の操作を時刻付きで収録し、字幕を焼き込む。
 import { chromium } from 'playwright-core'
 import { strict as assert } from 'node:assert'
 import { mkdirSync, writeFileSync } from 'node:fs'
@@ -9,11 +9,11 @@ const out = '.slidev/recording'
 mkdirSync(out, {recursive:true})
 const browser = await chromium.launch({channel:'chrome',headless:true})
 const p = await browser.newPage({viewport:{width:1200,height:675}, deviceScaleFactor:1.6, locale:'ja-JP'})
-p.setDefaultTimeout(5000)
+p.setDefaultTimeout(120000)
 const times = []
 try {
-  await p.goto('http://127.0.0.1:8391/', { waitUntil:'networkidle' })
-  assert.match(await p.locator('.mode').innerText(), /模擬応答/)
+  await p.goto('http://127.0.0.1:'+(process.env.DEMO_PORT||8391)+'/', { waitUntil:'networkidle' })
+  assert.match(await p.locator('.mode').innerText(), /専用モデル・ローカル推論/)
   await p.locator('#example').waitFor()
   await p.addStyleTag({content:`
     body { padding-bottom:110px } ::-webkit-scrollbar { display:none }
@@ -24,7 +24,7 @@ try {
     #film-pointer.hit:before {content:"";position:absolute;left:-22px;top:-22px;border:3px solid #de6f22;border-radius:50%;width:42px;height:42px;box-shadow:0 0 0 5px #fff9}
   `})
   await p.evaluate(() => {
-    document.body.insertAdjacentHTML('beforeend','<div id="film-title"><div class="part"></div><div class="caption"></div><div class="mode-label">デモ版　模擬応答</div></div><div id="film-pointer" style="transform:translate(1115px,500px)"><svg width="24" height="30" viewBox="0 0 24 30"><path d="M2 2L21 17 13 18 18 27 13 29 8 20 2 25Z" fill="#172526" stroke="white" stroke-width="1.6"/></svg></div>')
+    document.body.insertAdjacentHTML('beforeend','<div id="film-title"><div class="part"></div><div class="caption"></div><div class="mode-label">推論の待ち時間を短縮</div></div><div id="film-pointer" style="transform:translate(1115px,500px)"><svg width="24" height="30" viewBox="0 0 24 30"><path d="M2 2L21 17 13 18 18 27 13 29 8 20 2 25Z" fill="#172526" stroke="white" stroke-width="1.6"/></svg></div>')
   })
   const caption = (part, line) => p.evaluate(([part,line])=>{
     document.querySelector('#film-title .part').textContent=part
@@ -56,20 +56,26 @@ try {
     await p.mouse.click(x,y)
     await wait(205)
     await p.locator('#film-pointer').evaluate(n=>n.classList.remove('hit'))
+    pauseAt=performance.now()
     await p.locator('body:not(.busy)').waitFor()
+    skipped+=performance.now()-pauseAt
+    pauseAt=0
+    console.log(sel, await p.locator('#title').innerText())
     assert.equal(await p.locator('#alert').isVisible(),false)
   }
-  await caption('聞き書き帖','職人が見積を直した理由を、次の案件に残します。')
+  await caption('見積のわけ','職人が見積を直した理由を、次の案件に残します。')
   const start=performance.now()
-  const at=async t=>wait(Math.max(0,1000*t-(performance.now()-start)))
+  let skipped=0, pauseAt=0
+  const at=async t=>wait(Math.max(0,1000*t-(performance.now()-start-skipped)))
   let stop=false
   const capture=(async()=>{
-    while(!stop && performance.now()-start < 60000){
-      const t=performance.now()-start
+    while(!stop && (pauseAt || performance.now()-start-skipped < 60000)){
+      if(pauseAt){await wait(50);continue}
+      const t=performance.now()-start-skipped
       const bytes=await p.screenshot({type:'jpeg',quality:94})
       writeFileSync(out+'/'+times.length+'.jpg',bytes)
       times.push(t)
-      await wait(Math.max(0,65-(performance.now()-start-t)))
+      await wait(Math.max(0,65-(performance.now()-start-skipped-t)))
     }
   })()
   try {
@@ -87,8 +93,11 @@ try {
     await at(21); await click('#next')
     await p.locator('#reason').waitFor()
     await scroll('#original')
-    await caption('02　承認','左に回答の原文、右に5項目に整理した判断カードが並びます。')
-    await at(25.8); await click('#reason')
+    // 例示した回答原文をもとに、職人役がモデルの下書きを訂正する。
+    await caption('02　承認','原文と異なる工数を鈴木さんが直し、判断の根拠を確認します。')
+    await at(24)
+    for(const [id,value] of Object.entries({situation:'曲げ8か所、10枚。当初の見込みは54分。',evidence:'図面の張り出し',risk:'板が跳ねる',decision:'曲げ工数は2時間と見込む。'})){const field=p.locator('#'+id); const text=await field.inputValue(); console.log(id,text); if(text!==value){await field.fill(value); await wait(310)}}
+    await at(26); await click('#reason')
     await p.locator('#reason').fill('板が跳ねるため、1枚ずつ手で支える時間がかかる。張り出しが短い場合は支えなくてよい。')
     await caption('02　承認','鈴木さん本人が理由と例外を確認し、表現を直します。')
     await at(30.5); await click('#approve')
@@ -112,7 +121,7 @@ try {
     assert.equal(await p.locator('.result strong').innerText(),'—')
     await caption('03　次の見積','例外に当たるので、前回の2時間は転記しません。')
     await at(55.2); await click('#match')
-    await caption('聞き書き帖','職人が見積を直した理由を聞き取り、次の見積に生かす。')
+    await caption('見積のわけ','職人が見積を直した理由を聞き取り、次の見積に生かす。')
     await at(60)
   } finally {stop=true; await capture}
 } finally {await browser.close()}

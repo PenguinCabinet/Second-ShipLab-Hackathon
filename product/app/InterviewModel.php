@@ -23,7 +23,12 @@ final class InterviewModel
         if (! $local && (! config('adaption.token') || ! config('adaption.model') || ! str_starts_with((string) config('adaption.url'), 'https://'))) {
             throw new RuntimeException('Incomplete configuration');
         }
-        $request = Http::acceptJson()->timeout($local ? 120 : 45)->connectTimeout(6);
+        $timeout = $local ? 120 : 45;
+        $executionLimit = (int) ini_get('max_execution_time');
+        if ($local && $executionLimit > 0 && $executionLimit < $timeout + 15) {
+            set_time_limit($timeout + 15);
+        }
+        $request = Http::acceptJson()->timeout($timeout)->connectTimeout(6);
         if (PHP_OS_FAMILY === 'Windows' && defined('CURLSSLOPT_NATIVE_CA')) {
             $request->withOptions(['curl' => [CURLOPT_SSL_OPTIONS => CURLSSLOPT_NATIVE_CA]]);
         }

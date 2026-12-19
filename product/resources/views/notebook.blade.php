@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="csrf-token" content="{{ csrf_token() }}">
-<title>聞き書き帖｜曲げ工数の記録</title>
+<title>見積のわけ｜曲げ工数の記録</title>
 <link rel="stylesheet" href="/notebook.css">
 </head>
 <body>
 <header><div class="wrap bar">
-<div class="brand"><svg width="35" height="35" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 7h13l4 3 4-3h11v25H25l-4 3-4-3H4zM21 10v25M9 14h7m-7 6h7m-7 6h7m10-12h6m-6 6h6"/></svg>聞き書き帖</div>
+<div class="brand"><svg width="35" height="35" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 7h13l4 3 4-3h11v25H25l-4 3-4-3H4zM21 10v25M9 14h7m-7 6h7m-7 6h7m10-12h6m-6 6h6"/></svg>見積のわけ</div>
 <span class="mode">{{ $demo ? 'デモモード ・ 模擬応答' : (config('adaption.local_model') ? 'Adaption 専用モデル・ローカル推論' : 'Adaption 接続モード') }}</span>
 <div class="user"><i>高</i>高橋 美咲</div>
 </div></header>
@@ -39,7 +39,7 @@
 <aside class="paper" id="original" hidden></aside>
 <section class="paper" id="work" aria-live="polite"></section>
 </div>
-<footer>聞き書き帖　 /　 板金加工 ・ 曲げ工程 <span>架空の案件を使った試作版</span></footer>
+<footer>見積のわけ　 /　 板金加工 ・ 曲げ工程 <span>架空の案件を使った試作版</span></footer>
 </main>
 <script>window.initial={{ Js::from($state) }}; window.fields={{ Js::from($labels) }};</script>
 <script src="/notebook.js"></script>
