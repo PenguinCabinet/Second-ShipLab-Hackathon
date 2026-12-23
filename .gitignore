@@ -157,7 +157,7 @@ vite.config.ts.timestamp-*
 .nx/migrate-runs
 
 
-AGENT.md
+AGENT_backup.md
 .agents
 
 /資料/成果物/紹介動画.mp4
