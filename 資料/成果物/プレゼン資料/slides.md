@@ -17,7 +17,7 @@ transition: none
 <section class="folio front">
   <div class="edition">第2回 ShipLab Hackathon</div>
   <h1>見積のわけ</h1>
-  <div class="binding"><span>板金工場の見積記録</span><span>2026年</span></div>
+  <div class="binding"><span>板金工場の見積記録</span><span>ペンギン内閣</span></div>
 </section>
 
 <!--
@@ -39,10 +39,16 @@ transition: none
 
 ---
 
-<section class="folio film">
-  <SlidevVideo :autoplay="true" autoreset="slide" muted playsinline controls aria-label="見積のわけの操作例">
-    <source :src="'/demo.mp4'" type="video/mp4" />
-  </SlidevVideo>
+<section class="folio demo">
+  <div class="index">03</div>
+  <h2>デモ動画</h2>
+  <div class="demo-card">
+    <img src="/demo-preview.jpg" alt="新しい案件の見積画面。参考工数の2時間と、その根拠が表示されている。">
+    <div class="demo-links">
+      <a href="https://www.youtube.com/watch?v=7fvyn_C4BeY" target="_blank" rel="noopener noreferrer">YouTubeで見る</a>
+      <a href="https://github.com/PenguinCabinet/Second-ShipLab-Hackathon" target="_blank" rel="noopener noreferrer">リポジトリで見る</a>
+    </div>
+  </div>
 </section>
 
 <!--
